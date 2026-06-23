@@ -1,0 +1,37 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+  read_timeout: 10s
+  write_timeout: 10s
+  shutdown_timeout: 15s
+
+mysql:
+  host: "localhost"
+  port: 3306
+  user: "taskuser"
+  password: "taskpass"
+  database: "taskdb"
+  max_open_conns: 25
+  max_idle_conns: 25
+  conn_max_lifetime: 5m
+
+redis:
+  host: "localhost"
+  port: 6379
+  password: ""
+  db: 0
+
+jwt:
+  secret: "change-me-in-production-please"
+  ttl: 24h
+
+cache:
+  task_list_ttl: 5m
+
+ratelimit:
+  requests_per_minute: 100
+
+email:
+  # мок внешнего сервиса; circuit breaker оборачивает вызовы
+  endpoint: "http://localhost:9999/send"
+  fail_rate: 0.0
